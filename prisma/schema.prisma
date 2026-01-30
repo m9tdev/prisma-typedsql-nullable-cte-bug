@@ -1,0 +1,16 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["typedSql"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Client {
+  id       String   @id @default(cuid())
+  name     String
+  parentId String?
+  parent   Client?  @relation("ClientHierarchy", fields: [parentId], references: [id])
+  children Client[] @relation("ClientHierarchy")
+}
